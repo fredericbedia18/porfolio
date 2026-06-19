@@ -81,3 +81,17 @@
   color: var(--text-color);
   letter-spacing: 1px;
 }
+
+@media (max-width: 620px) {
+  .inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .navContainer {
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}

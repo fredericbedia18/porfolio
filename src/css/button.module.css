@@ -50,3 +50,10 @@
 .btnOutline:active {
   transform: translateY(0);
 }
+
+@media (max-width: 520px) {
+  .btnFilled,
+  .btnOutline {
+    width: 100%;
+  }
+}

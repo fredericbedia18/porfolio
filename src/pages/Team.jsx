@@ -30,10 +30,13 @@ function Team() {
               description={member.role}
               instaIcon={<FaInstagram />}
               instaLink={member.socialLinks.instagram}
+              instaLabel={`${member.name} on Instagram`}
               youtubeIcon={<FaYoutube />}
               youtubeLink={member.socialLinks.youtube}
+              youtubeLabel={`${member.name} on YouTube`}
               twitterIcon={<FaXTwitter />}
               twitterLink={member.socialLinks.twitter}
+              twitterLabel={`${member.name} on X`}
             />
           ))}
         </div>

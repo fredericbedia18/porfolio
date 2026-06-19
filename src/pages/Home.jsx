@@ -44,13 +44,26 @@ I build modern, high-performance web applications tailored to your needs from re
             <SocialIcon
               icon={<FaInstagram />}
               link='https://www.instagram.com/'
+              ariaLabel='Instagram'
             />
-            <SocialIcon icon={<FaXTwitter />} link='https://x.com/' />
-            <SocialIcon icon={<FaYoutube />} link='www.youtube.com' />
+            <SocialIcon
+              icon={<FaXTwitter />}
+              link='https://x.com/'
+              ariaLabel='X'
+            />
+            <SocialIcon
+              icon={<FaYoutube />}
+              link='https://www.youtube.com'
+              ariaLabel='YouTube'
+            />
           </div>
         </div>
         <div>
-          <img src={img} alt='image of portfolio' />
+          <img
+            src={img}
+            alt='Frederic Bedia'
+            className={styles.heroImage}
+          />
         </div>
       </div>
     </div>

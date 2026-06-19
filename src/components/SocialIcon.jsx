@@ -1,11 +1,16 @@
-import { Link } from "react-router-dom";
 import styles from "../css/icon.module.css";
 
-function SocialIcon({ icon, link }) {
+function SocialIcon({ icon, link, ariaLabel }) {
   return (
-    <Link to={link} className={styles.icon} target='_blank'>
+    <a
+      href={link}
+      className={styles.icon}
+      target='_blank'
+      rel='noreferrer'
+      aria-label={ariaLabel}
+    >
       {icon}
-    </Link>
+    </a>
   );
 }
 
