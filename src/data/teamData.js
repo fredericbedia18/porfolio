@@ -7,8 +7,8 @@ import team4 from "../images/team4.jpg";
 export const teamMembers = [
   {
     id: 1,
-    name: 'Anni',
-    role: 'Architecte',
+    name: 'Edward Snowden',
+    role: 'System Administrator',
     image: team1,
     socialLinks: {
       instagram: 'https://www.instagram.com/',
@@ -18,8 +18,8 @@ export const teamMembers = [
   },
   {
     id: 2,
-    name: 'Mike',
-    role: 'Copywriter',
+    name: 'yannick Sayer',
+    role: 'Project manager',
     image: team2,
     socialLinks: {
       instagram: 'https://www.instagram.com/',
@@ -29,8 +29,8 @@ export const teamMembers = [
   },
   {
     id: 3,
-    name: 'Carl',
-    role: 'Designer UI/UX',
+    name: 'Gianni',
+    role: 'UX/UI design',
     image: team3,
     socialLinks: {
       instagram: 'https://www.instagram.com/',

@@ -5,7 +5,9 @@ import Button from "../components/Button";
 import NavBar from "../components/NavBar";
 import SocialIcon from "../components/SocialIcon";
 import styles from "../css/home.module.css";
-import img from "../images/frederic.png";
+import heroImage from "../images/frederic.png";
+import { FaReact, FaNodeJs } from "react-icons/fa";
+import { SiJavascript } from "react-icons/si";
 
 function Home() {
   const navigate = useNavigate();
@@ -27,11 +29,14 @@ function Home() {
           <h2 className={styles.heading}>
             <span className={styles.purple}> Software Engineer Learning </span>
           </h2>
-          <p className={styles.infoText}>
-            {`I'm a freelance web developer specializing in JavaScript, React, and node.js
-I build modern, high-performance web applications tailored to your needs from responsive user interfaces to real-time features and serverless backends.`}
-          </p>
-
+         <p className={styles.infoText}>
+  I'm a freelance web developer specializing in{" "}
+  <SiJavascript size={20} color="#F7DF1E" />{" "}
+  <FaReact size={20} color="#61DAFB" />{" "}
+  <FaNodeJs size={20} color="#339933" />
+  {" "}I build modern, high-performance web applications tailored to your needs,
+  from responsive user interfaces to real-time features and serverless backends.
+</p>
           <div className={styles.btnContainer}>
             <Button text='About Us' onClick={handleGoToAbout} />
             <Button
@@ -44,26 +49,13 @@ I build modern, high-performance web applications tailored to your needs from re
             <SocialIcon
               icon={<FaInstagram />}
               link='https://www.instagram.com/'
-              ariaLabel='Instagram'
             />
-            <SocialIcon
-              icon={<FaXTwitter />}
-              link='https://x.com/'
-              ariaLabel='X'
-            />
-            <SocialIcon
-              icon={<FaYoutube />}
-              link='https://www.youtube.com'
-              ariaLabel='YouTube'
-            />
+            <SocialIcon icon={<FaXTwitter />} link='https://x.com/' />
+            <SocialIcon icon={<FaYoutube />} link='https://www.youtube.com' />
           </div>
         </div>
         <div>
-          <img
-            src={img}
-            alt='Frederic Bedia'
-            className={styles.heroImage}
-          />
+          <img className={styles.heroImage} src={heroImage} alt='image of portfolio' />
         </div>
       </div>
     </div>
