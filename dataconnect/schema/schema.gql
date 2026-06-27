@@ -1,0 +1,45 @@
+type Profile @table {
+  displayName: String!
+  email: String!
+  bio: String!
+  avatarUrl: String
+  websiteUrl: String
+  linkedinUrl: String
+  githubUrl: String
+}
+
+type Project @table {
+  title: String!
+  description: String!
+  displayOrder: Int!
+  liveUrl: String
+  repoUrl: String
+  imageUrl: String
+  profile: Profile!
+}
+
+type Experience @table {
+  companyName: String!
+  role: String!
+  startDate: Date!
+  endDate: Date
+  isCurrent: Boolean
+  description: String
+  profile: Profile!
+}
+
+type Skill @table {
+  name: String!
+  category: String!
+  proficiencyLevel: String
+  profile: Profile!
+}
+
+type ProjectTag @table {
+  name: String!
+}
+
+type ProjectTagMapping @table(key: ["project", "tag"]) {
+  project: Project!
+  tag: ProjectTag!
+}

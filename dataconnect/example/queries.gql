@@ -1,0 +1,35 @@
+query GetMyProfile @auth(level: USER) {
+  profile(key: {id_expr: "auth.uid"}) {
+    displayName
+    email
+    bio
+    projects_on_profile {
+      title
+      imageUrl
+    }
+  }
+}
+
+mutation CreateProject($title: String!, $description: String!, $displayOrder: Int!) @auth(level: USER) {
+  project_insert(data: {
+    title: $title,
+    description: $description,
+    displayOrder: $displayOrder,
+    profile: {id_expr: "auth.uid"}
+  })
+}
+
+mutation UpdateExperience($id: UUID!, $description: String) @auth(level: USER) {
+  experience_update(key: {id: $id}, data: {description: $description})
+}
+
+query ListAllSkills @auth(level: PUBLIC) {
+  skills {
+    name
+    category
+    proficiencyLevel
+    profile {
+      displayName
+    }
+  }
+}

@@ -90,7 +90,7 @@ function Contact() {
     setStatus("Envoi du message...");
 
     try {
-      await withTimeout(
+     await withTimeout(
         push(ref(db, "contacts"), {
           name: trimmedName,
           email: trimmedEmail,

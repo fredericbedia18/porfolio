@@ -1,0 +1,26 @@
+mutation CreateDemoData @transaction {
+  profile_insertMany(data: [
+    {
+      id: "770e8400-e29b-41d4-a716-446655440000",
+      displayName: "Jane Doe",
+      email: "jane@example.com",
+      bio: "Full stack developer"
+    }
+  ])
+  project_insertMany(data: [
+    {
+      title: "Project Alpha",
+      description: "My first project",
+      displayOrder: 1,
+      profileId: "770e8400-e29b-41d4-a716-446655440000"
+    }
+  ])
+  experience_insertMany(data: [
+    {
+      companyName: "TechCorp",
+      role: "Software Engineer",
+      startDate: "2022-01-01",
+      profileId: "770e8400-e29b-41d4-a716-446655440000"
+    }
+  ])
+}
