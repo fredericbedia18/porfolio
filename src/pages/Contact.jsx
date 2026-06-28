@@ -7,6 +7,7 @@ import NavBar from "../components/NavBar";
 import PageHeader from "../components/PageHeader";
 import Textarea from "../components/Textarea";
 import styles from "../css/contact.module.css";
+import emailjs from "@emailjs/browser";
 
 const SUBMIT_TIMEOUT_MS = 12000;
 const SUBMIT_COOLDOWN_MS = 30000;
@@ -14,7 +15,7 @@ const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9]{10,15}$/;
 const NAME_PATTERN = /^[\p{L}]{2,10}$/u;
 const PRENOM_PATTERN = /^[\p{L}]{2,30}$/u;
-const MESSAGE_PATTERN = /^.{3,1000}$/;
+const MESSAGE_PATTERN = /^[^<>{}()\[\]`$@]{3,1000}$/;
 
 function withTimeout(promise, ms) {
   let timeoutId;
@@ -75,12 +76,13 @@ function Contact() {
     else setEmailError("");
   };
 
-  const handleMessageChange = (value) => {
-    setMessage(value);
-    if (value.length > 0 && value.length < 3) setMessageError("Message trop court (min 3 caractères)");
-    else if (value.length > 1000) setMessageError("Message trop long (max 1000 caractères)");
-    else setMessageError("");
-  };
+ const handleMessageChange = (value) => {
+  const sanitized = value.replace(/[<>{}()\[\]`$@]/g, "");
+  setMessage(sanitized);
+  if (sanitized.length > 0 && sanitized.length < 3) setMessageError("Message trop court (min 3 caractères)");
+  else if (sanitized.length > 1000) setMessageError("Message trop long (max 1000 caractères)");
+  else setMessageError("");
+};
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -149,6 +151,20 @@ function Contact() {
         SUBMIT_TIMEOUT_MS,
       );
 
+      // 👇 EmailJS ici, juste après Firebase
+  await emailjs.send(
+    import.meta.env.VITE_EMAILJS_SERVICE_ID,
+    import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+    {
+      name: trimmedName,
+      prenom: trimmedPrenom,
+      email: trimmedEmail,
+      telephone: trimmedTelephone,
+      message: trimmedMessage,
+    },
+    import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+  );
+
       lastSubmitRef.current = Date.now();
       setStatus("Message envoyé avec succès !");
       setName("");
@@ -173,7 +189,6 @@ function Contact() {
       setLoading(false);
     }
   };
-
   return (
     <div>
       <NavBar />
