@@ -40,3 +40,8 @@
   left: -9999px;
   opacity: 0;
 }
+.fieldError {
+  color: rgba(255, 0, 0, 0.486);
+  font-size: 0.8rem;
+  margin-top: -8px;
+}

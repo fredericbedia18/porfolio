@@ -1,5 +1,5 @@
-import { FaInstagram, FaYoutube } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import NavBar from "../components/NavBar";
@@ -47,10 +47,10 @@ function Home() {
           </div>
           <div className={styles.iconContainer}>
             <SocialIcon
-              icon={<FaInstagram />}
-              link='https://www.instagram.com/'
+              icon={<FaLinkedinIn />}
+              link='https://www.linkedin.com/in/frederic-bedia-5a9435189/'
             />
-            <SocialIcon icon={<FaXTwitter />} link='https://x.com/' />
+            <SocialIcon icon={<FaWhatsapp />} link={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`} />
             <SocialIcon icon={<FaYoutube />} link='https://www.youtube.com' />
           </div>
         </div>
