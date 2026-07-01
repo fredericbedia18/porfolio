@@ -27,7 +27,7 @@ function Home() {
         <div>
           <h2 className={styles.subHeading}>Hey I'm Frederic Bedia </h2>
           <h2 className={styles.heading}>
-            <span className={styles.purple}> Software Engineer Learning </span>
+            <span className={styles.purple}> full stack developer </span>
           </h2>
          <p className={styles.infoText}>
   I'm a freelance web developer specializing in{" "}
