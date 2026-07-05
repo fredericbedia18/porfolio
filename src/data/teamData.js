@@ -40,7 +40,7 @@ export const teamMembers = [
   },
   {
     id: 4,
-    name: 'Sam Altaman',
+    name: 'Sam Altman',
     role: 'Open IA',
     image: team4,
     socialLinks: {
