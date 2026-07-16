@@ -6,7 +6,7 @@ function SocialIcon({ icon, link, ariaLabel }) {
       href={link}
       className={styles.icon}
       target='_blank'
-      rel='noreferrer'
+      rel='noopener noreferrer'
       aria-label={ariaLabel}
     >
       {icon}
