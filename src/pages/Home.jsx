@@ -51,7 +51,7 @@ function Home() {
               link='https://www.linkedin.com/in/frederic-bedia-5a9435189/'
             />
             <SocialIcon icon={<FaWhatsapp />} link={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`} />
-            <SocialIcon icon={<FaYoutube />} link='https://www.youtube.com' />
+            <SocialIcon icon={<FaYoutube />} link='https://www.youtube.com/@fredericbedia7313' />
           </div>
         </div>
         <div>
