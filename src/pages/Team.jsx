@@ -1,7 +1,6 @@
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import Card from "../components/Card";
-import NavBar from "../components/NavBar";
 import PageHeader from "../components/PageHeader";
 import { teamMembers } from "../data/teamData";
 import styles from "../css/team.module.css";
@@ -9,8 +8,6 @@ import styles from "../css/team.module.css";
 function Team() {
   return (
     <div className={styles.page}>
-      <NavBar />
-
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <PageHeader

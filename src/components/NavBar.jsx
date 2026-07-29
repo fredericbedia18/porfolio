@@ -36,6 +36,14 @@ function NavBar() {
           >
             Contact
           </NavLink>
+          <NavLink
+            className={({ isActive }) =>
+              isActive ? `${styles.link} ${styles.activeLink}` : styles.link
+            }
+            to="/about"
+          >
+            About
+          </NavLink>
         </div>
       </div>
     </nav>

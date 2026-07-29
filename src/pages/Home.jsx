@@ -1,8 +1,7 @@
-import { FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaLinkedinIn, FaYoutube , FaPhone } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
-import NavBar from "../components/NavBar";
 import SocialIcon from "../components/SocialIcon";
 import styles from "../css/home.module.css";
 import heroImage from "../images/frederic.png";
@@ -12,7 +11,7 @@ import { SiJavascript } from "react-icons/si";
 function Home() {
   const navigate = useNavigate();
   const handleGoToAbout = () => {
-    navigate("/team");
+    navigate("/About");
   };
 
   const handleGoToContact = () => {
@@ -22,7 +21,6 @@ function Home() {
 
   return (
     <div className={styles.container}>
-      <NavBar />
       <div className={styles.subContainer}>
         <div>
           <h2 className={styles.subHeading}>Hey I'm Frederic Bedia </h2>
@@ -48,10 +46,10 @@ function Home() {
           <div className={styles.iconContainer}>
             <SocialIcon
               icon={<FaLinkedinIn />}
-              link='https://www.linkedin.com/in/frederic-bedia-5a9435189/'
-            />
+              link='https://www.linkedin.com/in/frederic-bedia-5a9435189/'/>
             <SocialIcon icon={<FaWhatsapp />} link={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`} />
             <SocialIcon icon={<FaYoutube />} link='https://www.youtube.com/@fredericbedia7313' />
+            <SocialIcon icon={<FaPhone />} link={`tel:${import.meta.env.VITE_TELEPHONE_NUMBER}`} />
           </div>
         </div>
         <div>

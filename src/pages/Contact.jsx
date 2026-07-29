@@ -3,7 +3,6 @@ import { push, ref, serverTimestamp } from "firebase/database";
 import { db } from "../firebase";
 import Button from "../components/Button";
 import Input from "../components/Input";
-import NavBar from "../components/NavBar";
 import PageHeader from "../components/PageHeader";
 import Textarea from "../components/Textarea";
 import styles from "../css/contact.module.css";
@@ -191,7 +190,6 @@ function Contact() {
   };
   return (
     <div>
-      <NavBar />
       <div>
         <PageHeader heading='Contact us' text='Feel free to ask us anything' />
 
