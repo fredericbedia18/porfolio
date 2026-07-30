@@ -1,13 +1,13 @@
 .about {
-  background-color: white ;
+  background-color: white;
   padding: 4rem 3rem;
 }
 
 .title {
   font-size: 2.2rem;
   color: #1a1a2e;
-  margin-bottom: 2.5rem;
   text-align: center;
+  margin-bottom: 2.5rem;
 }
 
 .underline {
@@ -17,11 +17,14 @@
   background-color: #e07856;
   margin: 0.5rem auto 0;
 }
+
+/* --- Section À propos --- */
 .content {
   display: flex;
   align-items: flex-start;
   gap: 3rem;
   max-width: 1000px;
+  margin: 0 auto 5rem;
 }
 
 .imageWrapper {
@@ -46,12 +49,13 @@
 }
 
 .subtitle {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: #1a1a2e;
+  margin-bottom: 0.5rem;
 }
 
 .textContent p {
-  color: #2c3e50;
+  color: #101111;
   font-size: 1.05rem;
   line-height: 1.7;
 }
@@ -65,18 +69,107 @@
 
 .tag {
   background-color: #c9e4d8;
-  color: #1a1a2e;
+  color: #111113;
   padding: 0.4rem 1rem;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
 }
 
+/* --- Section Compétences --- */
+.skillsSection {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.skillsContent {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.leftColumn p {
+  color: #2c3e50;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.skillsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skillRow {
+  display: grid;
+  grid-template-columns: 160px 1fr 45px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.skillLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1a1a2e;
+  font-size: 0.95rem;
+}
+
+.icon {
+  color: #e07856;
+  font-size: 1rem;
+}
+
+.progressBarBg {
+  width: 100%;
+  height: 5px;
+  background-color: #e0dcd5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: #e8785a;
+  border-radius: 999px;
+}
+
+.percentage {
+  color: #6b6b6b;
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.formationCard {
+  background-color: #181717;
+  color: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  height: 100%;
+}
+
+.formationLabel {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #b8a9c9;
+}
+
+.formationTitle {
+  font-size: 1.5rem;
+  margin: 0.8rem 0;
+}
+
+.formationText {
+  color: #cfc7d6;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 768px) {
-  .content {
+  .content,
+  .skillsContent {
+    grid-template-columns: 1fr;
     flex-direction: column;
-  }
-  .imageWrapper {
-    align-self: center;
   }
 }

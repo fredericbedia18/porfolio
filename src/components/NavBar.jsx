@@ -40,7 +40,7 @@ function NavBar() {
             className={({ isActive }) =>
               isActive ? `${styles.link} ${styles.activeLink}` : styles.link
             }
-            to="/about"
+            to="/About"
           >
             About
           </NavLink>

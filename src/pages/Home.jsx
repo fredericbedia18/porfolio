@@ -1,4 +1,4 @@
-import { FaLinkedinIn, FaYoutube , FaPhone } from "react-icons/fa";
+import { FaLinkedinIn, FaYoutube , FaPhone , FaEnvelope } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
@@ -50,6 +50,7 @@ function Home() {
             <SocialIcon icon={<FaWhatsapp />} link={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}`} />
             <SocialIcon icon={<FaYoutube />} link='https://www.youtube.com/@fredericbedia7313' />
             <SocialIcon icon={<FaPhone />} link={`tel:${import.meta.env.VITE_TELEPHONE_NUMBER}`} />
+            <SocialIcon icon={<FaEnvelope />} link={`mailto:${import.meta.env.VITE_MAIL}`} />
           </div>
         </div>
         <div>
