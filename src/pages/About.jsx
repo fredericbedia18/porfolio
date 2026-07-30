@@ -5,7 +5,7 @@ import aboutImage from "../images/bedia.png";
 
 
 function About() {
-  const softSkills = ["customer relationship", "Creativity", "Organization", "Teamwork"];
+  const softSkills = ["customer relationship", "Creativity", "Organization", "Teamwork", "Problem-solving", "Adaptability", "Time management", "Communication"];
 
   return (
     <div className={styles.about}>
