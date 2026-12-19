@@ -34,9 +34,12 @@
   white-space: pre-line;
 }
 .heroImage {
-  width: min(400px, 38vw);
-  aspect-ratio: 1/1;
+  width: min(420px, 38vw);
+  height: 520px;
+  max-height: calc(100vh - 140px);
   object-fit: contain;
+  object-position: center bottom;
+  display: block;
 }
 
 .purple {
@@ -63,6 +66,9 @@
 
   .heroImage {
     width: min(360px, 80vw);
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
   }
 }
 

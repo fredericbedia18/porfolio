@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import SocialIcon from "../components/SocialIcon";
 import styles from "../css/home.module.css";
-import heroImage from "../images/frederic.png";
+import heroImage from "../images/drone.png";
 import { FaReact, FaNodeJs } from "react-icons/fa";
 import { SiJavascript } from "react-icons/si";
 
@@ -25,15 +25,18 @@ function Home() {
         <div>
           <h2 className={styles.subHeading}>Hey I'm Frederic Bedia </h2>
           <h2 className={styles.heading}>
-            <span className={styles.purple}> full stack developer </span>
+            <span className={styles.purple}> Professional drone operator & full stack developer </span>
           </h2>
          <p className={styles.infoText}>
   I'm a freelance web developer specializing in{" "}
   <SiJavascript size={20} color="#F7DF1E" />{" "}
   <FaReact size={20} color="#61DAFB" />{" "}
   <FaNodeJs size={20} color="#339933" />
-  {" "}I build modern, high-performance web applications tailored to your needs,
-  from responsive user interfaces to real-time features and serverless backends.
+  {" "} & Professional Drone Pilot, passionate about technology, innovation, and creativity.
+
+I build modern web applications and capture breathtaking aerial visuals, blending code, precision, and artistic vision to bring ideas to life.
+
+Code the Future. Capture the World.
 </p>
           <div className={styles.btnContainer}>
             <Button text='About Us' onClick={handleGoToAbout} />
