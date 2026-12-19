@@ -12,9 +12,9 @@ const SUBMIT_TIMEOUT_MS = 12000;
 const SUBMIT_COOLDOWN_MS = 30000;
 const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9]{10,15}$/;
-const NAME_PATTERN = /^[\p{L}]{2,10}$/u;
-const PRENOM_PATTERN = /^[\p{L}]{2,30}$/u;
-const MESSAGE_PATTERN = /^[^<>{}()\[\]`$@]{3,1000}$/;
+// Lettres, espaces, tirets et apostrophes (ex: Kouassi-Koffi, N'Guessan)
+const NAME_PATTERN = /^[\p{L}][\p{L} '-]{1,29}$/u;
+const MESSAGE_PATTERN = /^[^<>{}`$]{3,1000}$/;
 
 function withTimeout(promise, ms) {
   let timeoutId;
@@ -45,17 +45,19 @@ function Contact() {
   const [emailError, setEmailError] = useState("");
   const [messageError, setMessageError] = useState("");
 
+  const sanitizeName = (value) => value.replace(/[^\p{L} '-]/gu, "").slice(0, 30);
+
   const handleNameChange = (value) => {
-    const sanitized = value.replace(/[^\p{L}]/gu, "");
-    if (value !== sanitized) setNameError("Caractères invalides — lettres uniquement");
+    const sanitized = sanitizeName(value);
+    if (value !== sanitized) setNameError("Caractères invalides — lettres, espaces et tirets uniquement");
     else if (sanitized.length > 0 && sanitized.length < 2) setNameError("Minimum 2 caractères");
     else setNameError("");
     setName(sanitized);
   };
 
   const handlePrenomChange = (value) => {
-    const sanitized = value.replace(/[^\p{L}]/gu, "");;
-    if (value !== sanitized) setPrenomError("Caractères invalides — lettres uniquement");
+    const sanitized = sanitizeName(value);
+    if (value !== sanitized) setPrenomError("Caractères invalides — lettres, espaces et tirets uniquement");
     else if (sanitized.length > 0 && sanitized.length < 2) setPrenomError("Minimum 2 caractères");
     else setPrenomError("");
     setPrenom(sanitized);
@@ -75,17 +77,31 @@ function Contact() {
     else setEmailError("");
   };
 
- const handleMessageChange = (value) => {
-  const sanitized = value.replace(/[<>{}()\[\]`$@]/g, "");
-  setMessage(sanitized);
-  if (sanitized.length > 0 && sanitized.length < 3) setMessageError("Message trop court (min 3 caractères)");
-  else if (sanitized.length > 1000) setMessageError("Message trop long (max 1000 caractères)");
-  else setMessageError("");
-};
+  const handleMessageChange = (value) => {
+    const sanitized = value.replace(/[<>{}`$]/g, "").slice(0, 1000);
+    setMessage(sanitized);
+    if (sanitized.length > 0 && sanitized.length < 3) setMessageError("Message trop court (min 3 caractères)");
+    else setMessageError("");
+  };
+
+  const resetForm = () => {
+    setName("");
+    setPrenom("");
+    setTelephone("");
+    setEmail("");
+    setMessage("");
+    setWebsite("");
+    setNameError("");
+    setPrenomError("");
+    setTelephoneError("");
+    setEmailError("");
+    setMessageError("");
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    // Honeypot : un robot remplit ce champ caché
     if (website) return;
 
     const now = Date.now();
@@ -109,11 +125,11 @@ function Contact() {
     }
 
     if (!NAME_PATTERN.test(trimmedName)) {
-      setStatus("Le nom doit contenir entre 2 et 10 caractères.");
+      setStatus("Le nom doit contenir entre 2 et 30 caractères.");
       return;
     }
 
-    if (!PRENOM_PATTERN.test(trimmedPrenom)) {
+    if (!NAME_PATTERN.test(trimmedPrenom)) {
       setStatus("Le prénom doit contenir entre 2 et 30 caractères.");
       return;
     }
@@ -136,6 +152,7 @@ function Contact() {
     setLoading(true);
     setStatus("Envoi du message...");
 
+    // 1) Sauvegarde dans Firebase
     try {
       await withTimeout(
         push(ref(db, "contacts"), {
@@ -149,45 +166,50 @@ function Contact() {
         }),
         SUBMIT_TIMEOUT_MS,
       );
-
-      // 👇 EmailJS ici, juste après Firebase
-  await emailjs.send(
-    import.meta.env.VITE_EMAILJS_SERVICE_ID,
-    import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-    {
-      name: trimmedName,
-      prenom: trimmedPrenom,
-      email: trimmedEmail,
-      telephone: trimmedTelephone,
-      message: trimmedMessage,
-    },
-    import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-  );
-
-      lastSubmitRef.current = Date.now();
-      setStatus("Message envoyé avec succès !");
-      setName("");
-      setPrenom("");
-      setTelephone("");
-      setEmail("");
-      setMessage("");
-      setWebsite("");
-      setNameError("");
-      setPrenomError("");
-      setTelephoneError("");
-      setEmailError("");
-      setMessageError("");
     } catch (error) {
       devLog("Erreur Firebase :", error);
       setStatus(
         error.message === "timeout"
           ? "L'envoi prend trop de temps. Vérifiez votre connexion."
-          : "Une erreur est survenue. Veuillez réessayer plus tard.",
+          : "Impossible d'enregistrer le message. Veuillez réessayer plus tard.",
       );
-    } finally {
       setLoading(false);
+      return;
     }
+
+    // 2) Notification par email (EmailJS)
+    let emailSent = true;
+    try {
+      await withTimeout(
+        emailjs.send(
+          import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+          {
+            name: trimmedName,
+            prenom: trimmedPrenom,
+            email: trimmedEmail,
+            telephone: trimmedTelephone,
+            message: trimmedMessage,
+          },
+          import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        ),
+        SUBMIT_TIMEOUT_MS,
+      );
+    } catch (error) {
+      emailSent = false;
+      console.error("Erreur EmailJS :", error);
+    }
+
+    lastSubmitRef.current = Date.now();
+    setStatus(
+      emailSent
+        ? "Message enregistré et notification envoyée avec succès !"
+        : "Message enregistré, mais la notification par email a échoué.",
+    );
+    resetForm();
+    setLoading(false);
   };
+
   return (
     <div>
       <div>
@@ -211,6 +233,7 @@ function Contact() {
             ariaLabel='First name'
             type='text'
             placeholder='First Name'
+            autoComplete='given-name'
             value={name}
             setValue={handleNameChange}
           />
@@ -222,6 +245,7 @@ function Contact() {
             ariaLabel='Last name'
             type='text'
             placeholder='Last Name'
+            autoComplete='family-name'
             value={prenom}
             setValue={handlePrenomChange}
           />
@@ -233,6 +257,7 @@ function Contact() {
             ariaLabel='Phone number'
             type='tel'
             placeholder='Phone Number'
+            autoComplete='tel'
             value={telephone}
             setValue={handleTelephoneChange}
           />
@@ -244,6 +269,7 @@ function Contact() {
             ariaLabel='Email'
             type='email'
             placeholder='Email'
+            autoComplete='email'
             value={email}
             setValue={handleEmailChange}
           />
@@ -253,6 +279,7 @@ function Contact() {
             id='message'
             name='message'
             ariaLabel='Message'
+            autoComplete='off'
             value={message}
             setValue={handleMessageChange}
             placeholder='Message'

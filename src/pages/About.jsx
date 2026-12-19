@@ -3,7 +3,6 @@ import aboutImage from "../images/bedia.png";
 import { FaLightbulb, FaUsers, FaChartLine } from 'react-icons/fa';
 import { FaReact, FaNodeJs } from "react-icons/fa";
 import { SiJavascript } from "react-icons/si";
-import { useNavigate } from "react-router-dom";
 
 function About() {
   const softSkills = ["customer relationship", "Creativity", "Organization", "Teamwork", "Problem-solving", "Adaptability", "Time management", "Communication"];
