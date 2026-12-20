@@ -18,6 +18,9 @@ function Home() {
     navigate("/contact");
   };
 
+const handleGoToProjet = () => {
+    navigate("/team#projets");
+  };
 
   return (
     <div className={styles.container}>
@@ -45,6 +48,7 @@ Code the Future. Capture the World.
               onClick={handleGoToContact}
               outline={true}
             />
+             <Button text='Projet' onClick={handleGoToProjet} />
           </div>
           <div className={styles.iconContainer}>
             <SocialIcon
@@ -57,7 +61,7 @@ Code the Future. Capture the World.
           </div>
         </div>
         <div>
-          <img className={styles.heroImage} src={heroImage} alt='image of portfolio' />
+          <img className={styles.heroImage} src={heroImage} alt='image of portfolio' draggable={false} onContextMenu={(event) => event.preventDefault()} />
         </div>
       </div>
     </div>

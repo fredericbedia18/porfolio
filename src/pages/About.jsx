@@ -25,7 +25,7 @@ function About() {
       </h2>
       <div className={styles.content}>
         <div className={styles.imageWrapper}>
-          <img src={aboutImage} alt="Photo de profil" className={styles.image} />
+          <img src={aboutImage} alt="Photo de profil" className={styles.image} draggable={false} onContextMenu={(event) => event.preventDefault()} />
         </div>
 
         <div className={styles.textContent}>

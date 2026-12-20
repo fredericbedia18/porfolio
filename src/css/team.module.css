@@ -34,6 +34,124 @@
   margin-top: 40px;
 }
 
+.projectsSection {
+  padding: 72px 0 88px;
+  background: #fff;
+  scroll-margin-top: 24px;
+}
+
+.projectsInner {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+.projectsHeading {
+  margin: 0 0 34px;
+  color: var(--main-color);
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px 30px;
+}
+
+.projectCard { min-width: 0; }
+
+.projectImageWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #080808;
+}
+
+.projectImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.playButton {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: #fff;
+  color: #163750;
+  font-size: 25px;
+}
+
+.projectTitle {
+  margin: 18px 0 8px;
+  color: #17232b;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.projectDate {
+  margin: 0 0 14px;
+  color: #df2028;
+  font-weight: 700;
+}
+
+.projectDescription {
+  margin: 0;
+  color: var(--secondary-text);
+  line-height: 1.75;
+}
+
+.teamFooter {
+  padding: 30px 0 36px;
+  background: #222e34;
+}
+
+.footerInner {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.footerColumn h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.footerColumn ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerColumn li {
+  position: relative;
+  padding-left: 22px;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.footerColumn li::before {
+  position: absolute;
+  left: 0;
+  color: #ed2633;
+  content: "▪";
+}
+
 @media (max-width: 768px) {
   .hero {
     padding: 60px 0 30px;
@@ -43,4 +161,12 @@
     margin-top: 18px;
     font-size: 0.98rem;
   }
+
+  .projectsSection { padding: 52px 0 64px; }
+  .projectsGrid { grid-template-columns: 1fr; gap: 34px; }
+  .footerInner { gap: 24px; }
+}
+
+@media (max-width: 520px) {
+  .footerInner { grid-template-columns: 1fr; gap: 28px; }
 }

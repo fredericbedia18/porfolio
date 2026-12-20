@@ -17,7 +17,7 @@ function Card({
 }) {
   return (
     <div className={styles.container}>
-      <img src={image} alt={name} className={styles.img} loading='lazy' />
+      <img src={image} alt={name} className={styles.img} loading='lazy' draggable={false} onContextMenu={(event) => event.preventDefault()} />
       <p className={styles.name}> {name} </p>
       <p className={styles.description}> {description} </p>
       <div className={styles.iconContainer}>

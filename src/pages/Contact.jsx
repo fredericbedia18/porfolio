@@ -14,7 +14,7 @@ const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9]{10,15}$/;
 // Lettres, espaces, tirets et apostrophes (ex: Kouassi-Koffi, N'Guessan)
 const NAME_PATTERN = /^[\p{L}][\p{L} '-]{1,29}$/u;
-const MESSAGE_PATTERN = /^[^<>{}`$]{3,1000}$/;
+const MESSAGE_PATTERN = /^[^<>{}`]{3,1000}$/;
 
 function withTimeout(promise, ms) {
   let timeoutId;
@@ -78,7 +78,7 @@ function Contact() {
   };
 
   const handleMessageChange = (value) => {
-    const sanitized = value.replace(/[<>{}`$]/g, "").slice(0, 1000);
+    const sanitized = value.replace(/[<>{}`]/g, "").slice(0, 1000);
     setMessage(sanitized);
     if (sanitized.length > 0 && sanitized.length < 3) setMessageError("Message trop court (min 3 caractères)");
     else setMessageError("");

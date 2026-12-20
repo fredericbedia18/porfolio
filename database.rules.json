@@ -1,0 +1,11 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "contacts": {
+      "$messageId": {
+        ".write": "!data.exists() && newData.hasChildren(['name', 'prenom', 'telephone', 'email', 'message', 'createdAt', 'createdAtText']) && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 30 && newData.child('prenom').isString() && newData.child('prenom').val().length >= 2 && newData.child('prenom').val().length <= 30 && newData.child('telephone').isString() && newData.child('telephone').val().matches(/^\\+?[0-9]{10,15}$/) && newData.child('email').isString() && newData.child('email').val().matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$/) && newData.child('message').isString() && newData.child('message').val().length >= 3 && newData.child('message').val().length <= 1000 && newData.child('createdAt').isNumber() && newData.child('createdAtText').isString() && newData.child('createdAtText').val().length <= 40"
+      }
+    }
+  }
+}
