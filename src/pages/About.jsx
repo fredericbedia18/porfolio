@@ -1,5 +1,5 @@
 import styles from "../css/About.module.css";
-import aboutImage from "../images/drone.png";
+import aboutImage from "../images/drone1.png";
 import { FaLightbulb, FaUsers, FaChartLine , FaDraftingCompass } from 'react-icons/fa';
 import { FaReact, FaNodeJs } from "react-icons/fa";
 import { SiJavascript } from "react-icons/si";
