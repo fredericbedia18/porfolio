@@ -48,7 +48,7 @@ Code the Future. Capture the World.
               onClick={handleGoToContact}
               outline={true}
             />
-             <Button text='Projet' onClick={handleGoToProjet} />
+             <Button text='Projects' onClick={handleGoToProjet} />
           </div>
           <div className={styles.iconContainer}>
             <SocialIcon

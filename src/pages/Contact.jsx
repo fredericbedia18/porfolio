@@ -49,24 +49,24 @@ function Contact() {
 
   const handleNameChange = (value) => {
     const sanitized = sanitizeName(value);
-    if (value !== sanitized) setNameError("Caractères invalides — lettres, espaces et tirets uniquement");
-    else if (sanitized.length > 0 && sanitized.length < 2) setNameError("Minimum 2 caractères");
+    if (value !== sanitized) setNameError("Invalid characters — letters, spaces, and hyphens only");
+    else if (sanitized.length > 0 && sanitized.length < 2) setNameError("At least 2 characters required");
     else setNameError("");
     setName(sanitized);
   };
 
   const handlePrenomChange = (value) => {
     const sanitized = sanitizeName(value);
-    if (value !== sanitized) setPrenomError("Caractères invalides — lettres, espaces et tirets uniquement");
-    else if (sanitized.length > 0 && sanitized.length < 2) setPrenomError("Minimum 2 caractères");
+    if (value !== sanitized) setPrenomError("Invalid characters — letters, spaces, and hyphens only");
+    else if (sanitized.length > 0 && sanitized.length < 2) setPrenomError("At least 2 characters required");
     else setPrenomError("");
     setPrenom(sanitized);
   };
 
   const handleTelephoneChange = (value) => {
     const sanitized = value.replace(/[^0-9+]/g, "").replace(/(?!^)\+/g, "").slice(0, 16);
-    if (value !== sanitized) setTelephoneError("Caractères invalides — chiffres et + uniquement");
-    else if (sanitized.length > 0 && sanitized.length < 10) setTelephoneError("Numéro trop court (min 10 chiffres)");
+    if (value !== sanitized) setTelephoneError("Invalid characters — numbers and + only");
+    else if (sanitized.length > 0 && sanitized.length < 10) setTelephoneError("Phone number is too short (minimum 10 digits)");
     else setTelephoneError("");
     setTelephone(sanitized);
   };
@@ -80,7 +80,7 @@ function Contact() {
   const handleMessageChange = (value) => {
     const sanitized = value.replace(/[<>{}`]/g, "").slice(0, 1000);
     setMessage(sanitized);
-    if (sanitized.length > 0 && sanitized.length < 3) setMessageError("Message trop court (min 3 caractères)");
+    if (sanitized.length > 0 && sanitized.length < 3) setMessageError("Message is too short (minimum 3 characters)");
     else setMessageError("");
   };
 
@@ -109,7 +109,7 @@ function Contact() {
 
     if (elapsed < SUBMIT_COOLDOWN_MS) {
       const remaining = Math.ceil((SUBMIT_COOLDOWN_MS - elapsed) / 1000);
-      setStatus(`Veuillez attendre ${remaining}s avant de renvoyer.`);
+      setStatus(`Please wait ${remaining}s before trying again.`);
       return;
     }
 
@@ -120,32 +120,32 @@ function Contact() {
     const trimmedMessage = message.trim();
 
     if (!trimmedName || !trimmedPrenom || !trimmedTelephone || !trimmedEmail || !trimmedMessage) {
-      setStatus("Veuillez remplir tous les champs.");
+      setStatus("Please fill in all fields.");
       return;
     }
 
     if (!NAME_PATTERN.test(trimmedName)) {
-      setStatus("Le nom doit contenir entre 2 et 30 caractères.");
+      setStatus("The first name must be between 2 and 30 characters.");
       return;
     }
 
     if (!NAME_PATTERN.test(trimmedPrenom)) {
-      setStatus("Le prénom doit contenir entre 2 et 30 caractères.");
+      setStatus("The last name must be between 2 and 30 characters.");
       return;
     }
 
     if (!PHONE_PATTERN.test(trimmedTelephone)) {
-      setStatus("Le numéro de téléphone doit contenir entre 10 et 15 chiffres.");
+      setStatus("The phone number must contain between 10 and 15 digits.");
       return;
     }
 
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      setStatus("Veuillez entrer une adresse email valide.");
+      setStatus("Please enter a valid email address.");
       return;
     }
 
     if (!MESSAGE_PATTERN.test(trimmedMessage)) {
-      setStatus("Le message doit contenir entre 3 et 1000 caractères.");
+      setStatus("The message must be between 3 and 1,000 characters.");
       return;
     }
 
@@ -170,8 +170,8 @@ function Contact() {
       devLog("Erreur Firebase :", error);
       setStatus(
         error.message === "timeout"
-          ? "L'envoi prend trop de temps. Vérifiez votre connexion."
-          : "Impossible d'enregistrer le message. Veuillez réessayer plus tard.",
+          ? "Sending is taking too long. Check your connection."
+          : "The message could not be saved. Please try again later.",
       );
       setLoading(false);
       return;
@@ -203,8 +203,8 @@ function Contact() {
     lastSubmitRef.current = Date.now();
     setStatus(
       emailSent
-        ? "Message enregistré et notification envoyée avec succès !"
-        : "Message enregistré, mais la notification par email a échoué.",
+        ? "Your message was sent successfully!"
+        : "Your message was saved, but the email notification could not be sent.",
     );
     resetForm();
     setLoading(false);
@@ -213,7 +213,7 @@ function Contact() {
   return (
     <div>
       <div>
-        <PageHeader heading='Contact us' text='Feel free to ask us anything' />
+        <PageHeader heading='Contact' text='Feel free to ask me anything' />
 
         <form className={styles.formContainer} onSubmit={handleSubmit}>
           <input
@@ -287,7 +287,7 @@ function Contact() {
           {messageError && <p className={styles.fieldError}>{messageError}</p>}
 
           <Button
-            text={loading ? "Envoi..." : "Submit"}
+            text={loading ? "Sending..." : "Send message"}
             type='submit'
             disabled={loading}
           />

@@ -11,7 +11,7 @@ function About() {
 
   const skills = [
     { name: "Creativity", icon: <FaLightbulb />, level: 92 },
-    { name: "Relation client", icon: <FaUsers />, level: 90 },
+    { name: "Customer Relations", icon: <FaUsers />, level: 90 },
     { name: "Project Management", icon: <FaChartLine />, level: 85 },
     { name: "carrying out the work", icon: <FaDraftingCompass />, level: 100 }
   ];
@@ -25,7 +25,7 @@ function About() {
       </h2>
       <div className={styles.content}>
         <div className={styles.imageWrapper}>
-          <img src={aboutImage} alt="Photo de profil" className={styles.image} draggable={false} onContextMenu={(event) => event.preventDefault()} />
+          <img src={aboutImage} alt="Profile photo" className={styles.image} draggable={false} onContextMenu={(event) => event.preventDefault()} />
         </div>
 
         <div className={styles.textContent}>
@@ -85,7 +85,7 @@ function About() {
             <h3 className={styles.formationTitle}>Application Development & E-Service <SiJavascript size={20} color="#F7DF1E" />{" "}
               <FaReact size={20} color="#61DAFB" />{" "}
               <FaNodeJs size={20} color="#339933" />  {" "}
-              Droniste {" "} <TbDrone size={32} color="#F7DF1E" />
+              Drone Pilot {" "} <TbDrone size={32} color="#F7DF1E" />
               </h3>
             <p className={styles.formationText}>
               BACHELOR's Degree in Web Development, MASTER's Degree in Cybersecurity & IT in progress
